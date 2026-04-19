@@ -1,0 +1,45 @@
+{
+  "name": "cherry-js1",
+  "version": "1.0.0",
+  "description": "Dependency explorer app - Express/Node 22",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "jest --coverage"
+  },
+  "keywords": ["sonatype", "dependency-explorer"],
+  "license": "ISC",
+  "dependencies": {
+    "axios": "1.6.8",
+    "lodash": "4.17.20",
+    "uuid": "9.0.1",
+    "winston": "3.11.0",
+    "date-fns": "3.6.0",
+    "dayjs": "1.11.13",
+    "dotenv": "16.4.7",
+    "express": "5.1.0",
+    "ejs": "3.1.10",
+    "js-yaml": "4.1.0",
+    "dompurify": "3.2.4",
+    "marked": "15.0.7",
+    "helmet": "8.1.0",
+    "cors": "2.8.5",
+    "compression": "1.8.0",
+    "morgan": "1.10.0",
+    "multer": "1.4.5-lts.2",
+    "sharp": "0.33.5",
+    "jsonwebtoken": "9.0.2",
+    "bcryptjs": "2.4.3",
+    "cookie-parser": "1.4.7",
+    "express-rate-limit": "7.5.0",
+    "express-validator": "7.2.1"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "supertest": "7.1.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

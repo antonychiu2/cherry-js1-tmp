@@ -1,0 +1,21 @@
+/* cherry-js1 app styles */
+.hero {
+  text-align: center;
+  padding: var(--space-8) 0 var(--space-5);
+}
+.hero__title {
+  font-size: var(--font-size-3xl, 30px);
+  font-weight: 700;
+  color: var(--color-text, var(--gray-12));
+}
+.hero__subtitle {
+  color: var(--gray-11);
+  font-size: var(--font-size-lg, 16px);
+  margin: var(--space-2) 0 var(--space-5);
+}
+.dep-count {
+  color: var(--gray-9);
+  font-size: var(--font-size-sm, 13px);
+  margin-top: var(--space-3);
+  text-align: center;
+}

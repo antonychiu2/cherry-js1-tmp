@@ -1,0 +1,5 @@
+applicationId: cherry-js1
+organization: sample-apps
+stages:
+  build: warn
+  release: warn

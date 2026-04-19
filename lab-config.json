@@ -1,0 +1,9 @@
+{
+  "name": "cherry-js1",
+  "ecosystem": "node",
+  "framework": "express",
+  "frameworkVersion": "5.x",
+  "nodeVersion": "22",
+  "localPort": 8084,
+  "iqApplicationId": "cherry-js1"
+}

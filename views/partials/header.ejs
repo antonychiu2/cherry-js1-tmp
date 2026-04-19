@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle ? pageTitle + ' \u2014 cherry-js1' : 'cherry-js1' %></title>
+  <link rel="stylesheet" href="/nexus-one-theme.css">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/nexus-one-theme.js" defer></script>
+</head>
+<body>
+  <header class="no-header">
+    <div class="no-header__brand">
+      <span class="no-header__title"><%= appName %></span>
+      <span class="no-badge no-badge--gray"><%= ecosystem %> / <%= framework %></span>
+    </div>
+    <div class="no-header__actions">
+      <no-theme-toggle></no-theme-toggle>
+    </div>
+  </header>
+  <main class="no-page">

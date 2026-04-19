@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+  <div class="hero">
+    <h1 class="hero__title"><%= appName %></h1>
+    <p class="hero__subtitle">Dependency Explorer &mdash; <%= ecosystem %> / <%= framework %></p>
+
+    <no-dep-search data-deps='<%- depsJson %>'>
+      <div class="no-search">
+        <input type="text" class="no-search__input" placeholder="Search dependencies by name or version..." autocomplete="off">
+        <div class="no-search__results" style="display:none;"></div>
+      </div>
+    </no-dep-search>
+
+    <p class="dep-count">Tracking <%= deps.length %> direct dependencies</p>
+  </div>
+
+  <div class="no-dep-grid">
+    <% deps.forEach(function(dep) { %>
+      <a href="/dep/<%= encodeURIComponent(dep.name) %>/<%= encodeURIComponent(dep.version) %>" class="no-dep-card">
+        <div class="no-dep-card__name"><%= dep.name %></div>
+        <div class="no-dep-card__version"><%= dep.version %></div>
+        <div class="no-dep-card__desc"><%= dep.description %></div>
+      </a>
+    <% }); %>
+  </div>
+
+<%- include('partials/footer') %>

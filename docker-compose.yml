@@ -1,0 +1,14 @@
+services:
+  app:
+    container_name: cherry-js1
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8084:8084"
+    volumes:
+      - ./src:/app/src
+      - ./views:/app/views
+      - ./public:/app/public
+      - ./dep-registry.json:/app/dep-registry.json
+    restart: unless-stopped
