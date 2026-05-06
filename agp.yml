@@ -1,0 +1,94 @@
+version: "1"
+
+# ── Ignore ────────────────────────────────────────────────────────────────────
+# Paths and packages AGP should never touch.
+ignore:
+  paths:
+    - "**/node_modules/**"
+    - "**/dist/**"
+    - "**/coverage/**"
+  packages:
+    # Add package names here to pin them permanently, e.g.:
+    # - some-pinned-package
+
+# ── Agent ─────────────────────────────────────────────────────────────────────
+# AI-powered agent that attempts to fix broken builds after upgrades.
+# Disabled for now — enable and set provider/secrets when ready.
+agent:
+  enabled: false
+  provider: anthropic  # "anthropic" or "bedrock"
+  model: claude-sonnet-4-5
+  maxFixAttempts: 3
+  timeout: 30m
+
+# ── Validation ────────────────────────────────────────────────────────────────
+# Commands AGP runs after applying upgrades to verify the build still passes.
+# Uses this project's actual test command (Jest via npm test).
+validation:
+  enabled: true
+  commands:
+    - "npm test"
+  timeout: 10m
+
+# ── Pull Requests ─────────────────────────────────────────────────────────────
+pr:
+  labels:
+    - dependencies
+    - automated
+    - agp
+  draft: false
+  titleTemplate: "chore(deps): {{.GroupName}}"
+  branchTemplate: "agp/{{.GroupID}}"
+  # Add GitHub usernames or team slugs to auto-request reviewers, e.g.:
+  # reviewers:
+  #   - your-github-username
+  reviewers: []
+
+# ── Rate Limits ───────────────────────────────────────────────────────────────
+# Controls how many PRs AGP opens to avoid overwhelming the review queue.
+limits:
+  maxOpenPRs: 5
+  maxPRsPerRun: 10
+  waitPeriod:
+    major: 7d
+    minor: 3d
+    patch: 1d
+
+# ── Auto-merge ────────────────────────────────────────────────────────────────
+# Automatically merge AGP PRs after CI passes.
+# Disabled by default — enable once you trust the validation step above.
+automerge:
+  enabled: false
+  method: squash  # "squash", "merge", or "rebase"
+
+# ── Grouping ──────────────────────────────────────────────────────────────────
+# Controls how dependency updates are batched into PRs.
+# "individual" = one PR per package. Use "rules" to group related packages.
+grouping:
+  strategy: individual
+  rules: []
+  # Example — group all AWS SDK packages into one PR:
+  # rules:
+  #   - name: "aws-sdk"
+  #     match:
+  #       - "@aws-sdk/*"
+
+# ── Projects (monorepo) ───────────────────────────────────────────────────────
+# Not needed — this is a single npm project, not a monorepo.
+# Uncomment and populate if you add sub-projects later:
+#
+# projects:
+#   backend:
+#     path: backend
+#     ecosystem: npm
+#     validation:
+#       enabled: true
+#       commands:
+#         - "npm test"
+#   frontend:
+#     path: frontend
+#     ecosystem: npm
+#     validation:
+#       enabled: true
+#       commands:
+#         - "npm test"

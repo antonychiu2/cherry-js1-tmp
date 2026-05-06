@@ -1,0 +1,132 @@
+# Sonatype Guide — Agentic Patches (AGP) Workflow
+# Learn more: https://guide.sonatype.com
+# File: .github/workflows/agp_workflow.yml
+
+name: "Sonatype Guide - Agentic Patches"
+
+on:
+  # Weekly run every Monday at 09:00 UTC
+  schedule:
+    - cron: '0 9 * * 1'
+
+  # Manual trigger with optional overrides
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'AGP run mode (full, patch-only, etc.)'
+        required: false
+        default: 'full'
+        type: string
+      vulnerabilities:
+        description: 'Comma-separated CVE IDs to target (optional)'
+        required: false
+        type: string
+      verbose:
+        description: 'Enable verbose logging'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+  # id-token: write  # Uncomment if switching to AWS Bedrock OIDC auth
+
+# Prevent concurrent runs — one AGP job at a time
+concurrency:
+  group: agp-workflow
+  cancel-in-progress: false
+
+jobs:
+  agp:
+    name: Agentic Patches
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      # ── 1. Checkout ──────────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. AWS Bedrock OIDC credentials ──────────────────────────────────────
+      # Uncomment this step if you switch agent.provider to "bedrock" in agp.yml.
+      # Also uncomment `id-token: write` in the permissions block above, and
+      # comment out ANTHROPIC_API_KEY in the env block below.
+      #
+      # - name: Configure AWS credentials (Bedrock OIDC)
+      #   uses: aws-actions/configure-aws-credentials@v4
+      #   with:
+      #     role-to-assume: arn:aws:iam::YOUR_ACCOUNT_ID:role/YOUR_ROLE_NAME
+      #     aws-region: us-east-1
+
+      # ── 3. Private registry authentication ───────────────────────────────────
+      # Not needed — this project uses the public npm registry (registry.npmjs.org).
+      # Uncomment and populate if you switch to a private npm registry:
+      #
+      # - name: Configure private npm registry
+      #   run: |
+      #     echo "registry=https://your-registry.example.com/" >> .npmrc
+      #     echo "//your-registry.example.com/:_authToken=${{ secrets.NPM_TOKEN }}" >> .npmrc
+
+      # ── 4. AGP Action ─────────────────────────────────────────────────────────
+      - name: Run Sonatype AGP
+        uses: sonatype/agp-action@v1
+        with:
+          mode: ${{ inputs.mode || 'full' }}
+          vulnerabilities: ${{ inputs.vulnerabilities }}
+          create-pr: 'true'
+          dry-run: 'false'
+          verbose: ${{ inputs.verbose || 'false' }}
+
+          # Sonatype Docker registry (always required)
+          docker-registry: sonatype.repo.sonatype.app/docker-all
+
+          # Private Docker registry credentials — not needed for public images.
+          # Uncomment if AGP pulls from a private Docker registry:
+          # docker-username: ${{ secrets.DOCKER_USERNAME }}
+          # docker-password: ${{ secrets.DOCKER_PASSWORD }}
+
+          # Private npm registry content — not needed; this project uses the
+          # public npm registry. Uncomment and set secret if you add a private
+          # registry:
+          # npmrc-content: ${{ secrets.NPMRC_CONTENT }}
+
+          # Maven/Gradle settings — not applicable (npm project).
+          # Uncomment if you add a Maven/Gradle sub-project:
+          # maven-settings-xml: |
+          #   <settings>
+          #     <servers>
+          #       <server>
+          #         <id>your-repo-id</id>
+          #         <username>${env.MAVEN_USERNAME}</username>
+          #         <password>${env.MAVEN_PASSWORD}</password>
+          #       </server>
+          #     </servers>
+          #     <mirrors>
+          #       <mirror>
+          #         <id>your-repo-id</id>
+          #         <url>https://your-maven-registry.example.com/repository/maven-public/</url>
+          #         <mirrorOf>*</mirrorOf>
+          #       </mirror>
+          #     </mirrors>
+          #   </settings>
+
+          # Python pip index — not applicable (npm project).
+          # Uncomment if you add a Python sub-project with a private PyPI:
+          # pip-index-url: https://your-pypi-registry.example.com/simple/
+          # pip-extra-index-url: https://pypi.org/simple/
+
+        env:
+          # Anthropic API key — commented out because the AI agent is disabled.
+          # Uncomment and add the secret when you enable agent.enabled: true
+          # in agp.yml and set agent.provider: anthropic.
+          # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+          # Guide dashboard tracking token (always required)
+          AGP_API_TOKEN: ${{ secrets.AGP_API_TOKEN }}
+          AGP_API_URL: https://api.guide.sonatype.com
+
+          # Default GITHUB_TOKEN — sufficient for this org (no PAT required).
+          # If your org restricts the default token, replace with:
+          # GITHUB_TOKEN: ${{ secrets.AGP_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
