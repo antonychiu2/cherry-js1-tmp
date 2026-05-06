@@ -30,7 +30,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  # id-token: write  # Uncomment if switching to AWS Bedrock OIDC auth
+  id-token: write
 
 # Prevent concurrent runs — one AGP job at a time
 concurrency:
