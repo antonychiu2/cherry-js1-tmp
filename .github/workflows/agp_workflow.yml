@@ -81,10 +81,9 @@ jobs:
           # Sonatype Docker registry (always required)
           docker-registry: sonatype.repo.sonatype.app/docker-all
 
-          # Private Docker registry credentials — not needed for public images.
-          # Uncomment if AGP pulls from a private Docker registry:
-          # docker-username: ${{ secrets.DOCKER_USERNAME }}
-          # docker-password: ${{ secrets.DOCKER_PASSWORD }}
+          # Credentials for sonatype.repo.sonatype.app/docker-all (private registry)
+          docker-username: ${{ secrets.RC_USERNAME }}
+          docker-password: ${{ secrets.RC_PASSWORD }}
 
           # Private npm registry content — not needed; this project uses the
           # public npm registry. Uncomment and set secret if you add a private
