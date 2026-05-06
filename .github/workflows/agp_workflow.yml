@@ -121,11 +121,9 @@ jobs:
           # in agp.yml and set agent.provider: anthropic.
           # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
-          # Guide dashboard tracking token (always required)
-          AGP_API_TOKEN: ${{ secrets.AGP_API_TOKEN }}
           AGP_API_URL: https://api.guide.sonatype.com
 
-          # Default GITHUB_TOKEN — sufficient for this org (no PAT required).
+# Default GITHUB_TOKEN — sufficient for this org (no PAT required).
           # If your org restricts the default token, replace with:
           # GITHUB_TOKEN: ${{ secrets.AGP_GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
