@@ -73,6 +73,8 @@ jobs:
           NPMRC
           )
           NPMRC_CONTENT="${NPMRC_CONTENT//AUTH_TOKEN_PLACEHOLDER/$AUTH_TOKEN}"
+          printf '%s\n' "$NPMRC_CONTENT" > .npmrc
+          chmod 600 .npmrc
           NPMRC_BASE64=$(echo -n "$NPMRC_CONTENT" | base64 -w 0)
           echo "content=$NPMRC_BASE64" >> "$GITHUB_OUTPUT"
         env:
