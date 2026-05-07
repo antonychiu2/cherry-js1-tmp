@@ -65,7 +65,7 @@ jobs:
       - name: Generate .npmrc
         id: npmrc
         run: |
-          AUTH_TOKEN=$(echo -n "${RC_USERNAME}:${RC_PASSWORD}" | base64)
+          AUTH_TOKEN=$(echo -n "${RC_USERNAME}:${RC_PASSWORD}" | base64 -w 0)
           NPMRC_CONTENT=$(cat <<'NPMRC'
           always-auth=true
           registry=https://sonatype.repo.sonatype.app/repository/npm-all/
